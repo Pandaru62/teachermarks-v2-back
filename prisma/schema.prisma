@@ -348,6 +348,7 @@ model Quiz {
   folder QuizFolder? @relation(fields: [folderId], references: [id], onDelete: SetNull)
   classes schoolclass[]
   title String
+  description String? @db.Text
   published Boolean @default(false)
   showScore Boolean @default(true)
   singleAttempt Boolean @default(true)

@@ -37,6 +37,7 @@ export function elapsed(
   return Number(a.durationMs ?? 0) + (delta > 0 && delta <= 30000 ? delta : 0);
 }
 type Draft = Definition & {
+  description?: string | null;
   singleAttempt: boolean;
   allowReview: boolean;
   id?: number;
@@ -110,6 +111,19 @@ export class QuizController {
     };
   }
 
+  @Post(':id/publication')
+  publication(
+    @Req() r: IRequestWithUser,
+    @Param('id', ParseIntPipe) id: number,
+    @Body('published') published: boolean,
+  ) {
+    check(typeof published === 'boolean');
+    return this.db.quiz.update({
+      where: { id, teacherId: r.user.sub },
+      data: { published },
+      select: { id: true, published: true },
+    });
+  }
   @Post(':id/access')
   async access(
     @Req() r: IRequestWithUser,
@@ -163,10 +177,16 @@ export class QuizController {
     );
     check(b.id === undefined || Number.isSafeInteger(b.id));
     check(b.folderId === null || Number.isSafeInteger(b.folderId));
+    check(
+      b.description == null ||
+        (typeof b.description === 'string' &&
+          Buffer.byteLength(b.description) <= 65535),
+    );
     const questions = b.questions.map(validateQuestion);
     check(sum(questions) < 1e13);
     const data = {
       title: label(b.title),
+      description: b.description?.trim() || null,
       folderId: b.folderId,
       questions,
       published: b.published,
@@ -214,7 +234,8 @@ export class QuizController {
         showScore: true,
         singleAttempt: true,
         allowReview: true,
-        teacher: { select: { firstname: true, lastname: true } },
+        folder: { select: { id: true, name: true } },
+        description: true,
         attempts: {
           where: { student: { userId } },
           orderBy: { id: 'desc' },
@@ -238,6 +259,7 @@ export class QuizController {
         ...q,
         locked,
         completed: !!last,
+        finishedAt: last?.finishedAt ?? null,
         progress:
           !locked && current
             ? {
