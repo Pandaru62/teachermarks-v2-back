@@ -142,3 +142,45 @@ test('review requires completed work and current authorisation', async () => {
     quiz: { allowReview: true, published: true },
   });
 });
+
+test('history omits hidden marks and disables corrections for closed quizzes', async () => {
+  const findMany = jest.fn().mockResolvedValue([
+    {
+      id: 9,
+      quizId: 4,
+      score: 2,
+      total: 3,
+      durationMs: 4800n,
+      quiz: {
+        title: 'Test',
+        showScore: false,
+        allowReview: true,
+        published: false,
+        classes: [{ id: 1 }],
+      },
+    },
+  ]);
+  const controller = new QuizController({
+    quizAttempt: { findMany },
+  } as unknown as PrismaService);
+  expect(await controller.results(req)).toEqual([
+    { id: 9, quizId: 4, title: 'Test', durationMs: 4800, allowReview: false },
+  ]);
+  expect(findMany.mock.calls[0][0].where).toEqual({
+    student: { userId: 7 },
+    finishedAt: { not: null },
+  });
+});
+test('review by attempt requires ownership of that specific submission', async () => {
+  const { controller, db } = setup();
+  db.quizAttempt.findFirst.mockResolvedValueOnce(null);
+  await expect(controller.reviewAttempt(req, 4, 91)).rejects.toThrow(
+    ForbiddenException,
+  );
+  expect(db.quizAttempt.findFirst.mock.calls[0][0].where).toMatchObject({
+    id: 91,
+    quizId: 4,
+    student: { userId: 7 },
+    finishedAt: { not: null },
+  });
+});

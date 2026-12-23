@@ -40,6 +40,28 @@ export function accountNames(firstName: string, lastName: string) {
 @Controller('student-accounts')
 export class StudentAccountsController {
   constructor(private db: PrismaService) {}
+  @Roles('STUDENT')
+  @Get('me')
+  async me(@Req() r: IRequestWithUser) {
+    const profile = await this.db.student.findUniqueOrThrow({
+      where: { userId: r.user.sub },
+      select: {
+        firstName: true,
+        lastName: true,
+        user: { select: { login: true } },
+        schoolClasses: {
+          where: { schoolClass: { isArchived: false } },
+          select: { schoolClass: { select: { name: true } } },
+        },
+      },
+    });
+    return {
+      firstName: profile.firstName,
+      lastName: profile.lastName,
+      login: profile.user.login,
+      classes: profile.schoolClasses.map((c) => c.schoolClass.name),
+    };
+  }
   @Get()
   accounts(@Req() r: IRequestWithUser) {
     return this.db.schoolclass.findMany({

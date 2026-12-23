@@ -275,14 +275,70 @@ export class QuizController {
   }
 
   @Roles('STUDENT')
+  @Get('results')
+  async results(@Req() r: IRequestWithUser) {
+    const userId = r.user.sub;
+    const attempts = await this.db.quizAttempt.findMany({
+      where: { student: { userId }, finishedAt: { not: null } },
+      orderBy: [{ finishedAt: 'desc' }, { id: 'desc' }],
+      select: {
+        id: true,
+        quizId: true,
+        finishedAt: true,
+        durationMs: true,
+        score: true,
+        total: true,
+        quiz: {
+          select: {
+            title: true,
+            showScore: true,
+            allowReview: true,
+            published: true,
+            classes: {
+              where: {
+                isArchived: false,
+                students: { some: { student: { userId } } },
+              },
+              select: { id: true },
+              take: 1,
+            },
+          },
+        },
+      },
+    });
+    return attempts.map(({ quiz, score, total, durationMs, ...attempt }) => ({
+      ...attempt,
+      title: quiz.title,
+      durationMs: Number(durationMs),
+      allowReview:
+        quiz.allowReview && quiz.published && quiz.classes.length > 0,
+      ...(quiz.showScore ? { score: Number(score), total: Number(total) } : {}),
+    }));
+  }
+
+  @Roles('STUDENT')
+  @Get(':id/review/:attemptId')
+  reviewAttempt(
+    @Req() r: IRequestWithUser,
+    @Param('id', ParseIntPipe) quizId: number,
+    @Param('attemptId', ParseIntPipe) attemptId: number,
+  ) {
+    return this.readReview(r.user.sub, quizId, attemptId);
+  }
+
+  @Roles('STUDENT')
   @Get(':id/review')
   async review(
     @Req() r: IRequestWithUser,
     @Param('id', ParseIntPipe) quizId: number,
   ) {
-    const userId = r.user.sub;
+    return this.readReview(r.user.sub, quizId);
+  }
+
+  private async readReview(userId: number, quizId: number, attemptId?: number) {
     const a = await this.db.quizAttempt.findFirst({
       where: {
+        id: attemptId,
         quizId,
         student: { userId },
         finishedAt: { not: null },
