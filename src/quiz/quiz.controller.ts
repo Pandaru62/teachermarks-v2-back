@@ -45,6 +45,12 @@ type Draft = Definition & {
   published: boolean;
   classIds: number[];
 };
+export function completion(rosters: number[][], finishedIds: number[]) {
+  const assigned = new Set(rosters.flat());
+  const completed = new Set(finishedIds.filter((id) => assigned.has(id)));
+  return { completed: completed.size, total: assigned.size };
+}
+
 const names = { firstName: true, lastName: true, id: true };
 const owned = (teacherId: number) => ({
   isArchived: false,
@@ -75,6 +81,7 @@ export class QuizController {
         select: {
           id: true,
           name: true,
+          students: { select: { studentId: true } },
         },
       }),
       this.db.quiz.findMany({
@@ -97,12 +104,19 @@ export class QuizController {
         },
       }),
     ]);
+    const rosters = new Map(
+      classes.map((c) => [c.id, c.students.map((s) => s.studentId)]),
+    );
     return {
       folders,
-      classes,
+      classes: classes.map(({ id, name }) => ({ id, name })),
       quizzes: quizzes.map(({ classes, attempts, ...q }) => ({
         ...q,
-        classIds: classes.map((c) => c.id),
+        classIds: classes.map((c) => c.id).filter((id) => rosters.has(id)),
+        completion: completion(
+          classes.map((c) => rosters.get(c.id) ?? []),
+          attempts.map((a) => a.student.id),
+        ),
         attempts: attempts.map((a) => ({
           ...a,
           durationMs: Number(a.durationMs),
@@ -156,6 +170,23 @@ export class QuizController {
     });
   }
 
+  @Post('folders/:id')
+  updateFolder(
+    @Req() r: IRequestWithUser,
+    @Param('id', ParseIntPipe) id: number,
+    @Body() b: { name?: string; isArchived?: boolean },
+  ) {
+    check(typeof b?.name === 'string' || typeof b?.isArchived === 'boolean');
+    check(b.isArchived === undefined || typeof b.isArchived === 'boolean');
+    return this.db.quizFolder.update({
+      where: { id, teacherId: r.user.sub },
+      data: {
+        name: b.name === undefined ? undefined : label(b.name),
+        isArchived: b.isArchived,
+      },
+    });
+  }
+
   @Post()
   async save(@Req() r: IRequestWithUser, @Body() b: Draft) {
     const teacherId = r.user.sub;
@@ -200,7 +231,14 @@ export class QuizController {
       if (
         b.folderId !== null &&
         !(await tx.quizFolder.findFirst({
-          where: { id: b.folderId, teacherId },
+          where: {
+            id: b.folderId,
+            teacherId,
+            OR: [
+              { isArchived: false },
+              ...(b.id ? [{ quizzes: { some: { id: b.id, teacherId } } }] : []),
+            ],
+          },
         }))
       )
         throw new ForbiddenException();

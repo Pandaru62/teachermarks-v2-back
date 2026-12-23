@@ -332,6 +332,7 @@ enum LevelEnum {
   NN
 }
 model QuizFolder {
+  isArchived Boolean @default(false)
   id Int @id @default(autoincrement())
   name String
   teacherId Int

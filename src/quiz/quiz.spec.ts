@@ -1,5 +1,5 @@
 import { ConflictException, ForbiddenException } from '@nestjs/common';
-import { QuizController, elapsed } from './quiz.controller';
+import { QuizController, elapsed, completion } from './quiz.controller';
 import { grade, Question, validateQuestion, sum } from './grading';
 import type { IRequestWithUser } from '../auth/types';
 import type { PrismaService } from '../../prisma/prisma.service';
@@ -182,5 +182,30 @@ test('review by attempt requires ownership of that specific submission', async (
     quizId: 4,
     student: { userId: 7 },
     finishedAt: { not: null },
+  });
+});
+
+test('completion counts each assigned student once across classes and attempts', () => {
+  expect(
+    completion(
+      [
+        [1, 2],
+        [2, 3],
+      ],
+      [1, 1, 2, 4],
+    ),
+  ).toEqual({ completed: 2, total: 3 });
+  expect(completion([], [1])).toEqual({ completed: 0, total: 0 });
+});
+
+test('folder changes are scoped to the current teacher', async () => {
+  const update = jest.fn();
+  const controller = new QuizController({
+    quizFolder: { update },
+  } as unknown as PrismaService);
+  await controller.updateFolder(req, 5, { isArchived: true });
+  expect(update).toHaveBeenCalledWith({
+    where: { id: 5, teacherId: 7 },
+    data: { isArchived: true },
   });
 });
