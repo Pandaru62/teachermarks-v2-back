@@ -312,6 +312,45 @@ export class QuizController {
     });
   }
 
+  @Get('results/student/:studentId')
+  async studentResults(
+    @Req() r: IRequestWithUser,
+    @Param('studentId', ParseIntPipe) studentId: number,
+  ) {
+    const teacherId = r.user.sub;
+    const pupil = await this.db.student.findFirst({
+      where: {
+        id: studentId,
+        schoolClasses: {
+          some: { schoolClass: { teachers: { some: { teacherId } } } },
+        },
+      },
+      select: { id: true },
+    });
+    if (!pupil) throw new ForbiddenException();
+    const attempts = await this.db.quizAttempt.findMany({
+      where: { studentId, quiz: { teacherId }, finishedAt: { not: null } },
+      orderBy: [{ finishedAt: 'desc' }, { id: 'desc' }],
+      select: {
+        id: true,
+        quizId: true,
+        finishedAt: true,
+        durationMs: true,
+        score: true,
+        total: true,
+        quiz: { select: { title: true } },
+      },
+    });
+    return attempts.map(({ quiz, score, total, durationMs, ...attempt }) => ({
+      ...attempt,
+      title: quiz.title,
+      durationMs: Number(durationMs),
+      score: Number(score),
+      total: Number(total),
+      allowReview: false,
+    }));
+  }
+
   @Roles('STUDENT')
   @Get('results')
   async results(@Req() r: IRequestWithUser) {

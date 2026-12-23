@@ -2,12 +2,12 @@ import { ForbiddenException, HttpStatus, Injectable } from '@nestjs/common';
 import { CreateStudentTestDto } from './dto/create-student-test.dto';
 import { UpdateStudentTestDto } from './dto/update-student-test.dto';
 import { BatchUpdateStudentTestDto } from './dto/batch-update-student-test.dto';
-import { PrismaService } from 'prisma/prisma.service';
-import { LevelEnum } from 'prisma/generated/enums';
+import { PrismaService } from '../../prisma/prisma.service';
+import { LevelEnum } from '../../prisma/generated/enums';
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 import PDFDocument = require('pdfkit');
-import { ErrorCode } from 'src/common/exceptions/error-code.enum';
-import { AppException } from 'src/common/exceptions/app.exception';
+import { ErrorCode } from '../common/exceptions/error-code.enum';
+import { AppException } from '../common/exceptions/app.exception';
 
 const selectReturn = {
   id: true,
@@ -96,26 +96,30 @@ export class StudentTestService {
     });
   }
 
+  myEvaluations(userId: number) {
+    return this.evaluations({ student: { userId } });
+  }
+
   async findAllByStudentId(studentId: number, teacherId: number) {
-    return this.prismaService.studenttest.findMany({
-      where: {
-        studentId,
-        student: {
-          schoolClasses: {
-            some: {
-              schoolClass: {
-                teachers: {
-                  some: {
-                    teacher: {
-                      userId: teacherId,
-                    },
-                  },
-                },
-              },
+    return this.evaluations({
+      studentId,
+      student: {
+        schoolClasses: {
+          some: {
+            schoolClass: {
+              teachers: { some: { teacher: { userId: teacherId } } },
             },
           },
         },
       },
+    });
+  }
+
+  private evaluations(
+    where: import('../../prisma/generated/client').Prisma.studenttestWhereInput,
+  ) {
+    return this.prismaService.studenttest.findMany({
+      where,
       select: {
         id: true,
         mark: true,

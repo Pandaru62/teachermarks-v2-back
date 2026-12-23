@@ -16,6 +16,8 @@ import { IRequestWithUser } from 'src/auth/types';
 import { BatchUpdateStudentTestDto } from './dto/batch-update-student-test.dto';
 import { Response } from 'express';
 
+import { Roles } from '../decorators/roles.decorator';
+
 @Controller('student-test')
 export class StudentTestController {
   constructor(private readonly studentTestService: StudentTestService) {}
@@ -31,6 +33,12 @@ export class StudentTestController {
       studentId,
       testId,
     );
+  }
+
+  @Roles('STUDENT')
+  @Get('me')
+  myEvaluations(@Req() req: IRequestWithUser) {
+    return this.studentTestService.myEvaluations(req.user.sub);
   }
 
   @Get('student/:id')
