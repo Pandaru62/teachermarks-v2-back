@@ -29,6 +29,8 @@ model user {
 }
 
 model teacher {
+  quizzes Quiz[]
+  quizFolders QuizFolder[]
   userId       Int           @unique
   user         user         @relation(fields: [userId], references: [id], onDelete: Cascade)
   
@@ -51,6 +53,7 @@ model teacher {
 }
 
 model student {
+  attempts QuizAttempt[]
   id                    Int                     @id @default(autoincrement())
   
   userId                Int?                    @unique
@@ -110,6 +113,7 @@ model form {
 }
 
 model schoolclass {
+  quizzes Quiz[]
   id                    Int                     @id @default(autoincrement())
   name                  String
   color                 String
@@ -326,4 +330,47 @@ enum LevelEnum {
   LVL4
   ABS
   NN
+}
+model QuizFolder {
+  id Int @id @default(autoincrement())
+  name String
+  teacherId Int
+  teacher teacher @relation(fields: [teacherId], references: [userId], onDelete: Cascade)
+  quizzes Quiz[]
+  @@unique([teacherId, name])
+}
+
+model Quiz {
+  id Int @id @default(autoincrement())
+  teacherId Int
+  teacher teacher @relation(fields: [teacherId], references: [userId], onDelete: Cascade)
+  folderId Int?
+  folder QuizFolder? @relation(fields: [folderId], references: [id], onDelete: SetNull)
+  classes schoolclass[]
+  title String
+  published Boolean @default(false)
+  showScore Boolean @default(true)
+  singleAttempt Boolean @default(true)
+  allowReview Boolean @default(false)
+  immediate Boolean @default(false)
+  questions Json
+  attempts QuizAttempt[]
+}
+
+model QuizAttempt {
+  id Int @id @default(autoincrement())
+  quizId Int
+  quiz Quiz @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  studentId Int
+  student student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  startedAt DateTime @default(now())
+  finishedAt DateTime?
+  durationMs BigInt?
+  activeSince DateTime?
+  snapshot Json
+  answers Json
+  position Int @default(0)
+  score Decimal? @db.Decimal(18,2)
+  total Decimal @db.Decimal(18,2)
+  @@index([studentId, quizId])
 }

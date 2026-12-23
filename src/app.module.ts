@@ -1,3 +1,5 @@
+import { StudentAccountsController } from './student/accounts.controller';
+import { QuizController } from './quiz/quiz.controller';
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
@@ -31,7 +33,7 @@ import { DashboardModule } from './dashboard/dashboard.module';
     NotificationsModule,
     DashboardModule,
   ],
-  controllers: [AppController],
+  controllers: [AppController, QuizController, StudentAccountsController],
   providers: [AppService],
 })
 export class AppModule {}

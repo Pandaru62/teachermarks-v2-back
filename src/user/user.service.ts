@@ -33,7 +33,7 @@ export class UserService {
 
   async findByEmail(email: string): Promise<UserForAuth | null> {
     return this.prismaService.user.findFirst({
-      where: { email },
+      where: email.includes('@') ? { email } : { login: email },
       select: {
         id: true,
         email: true,

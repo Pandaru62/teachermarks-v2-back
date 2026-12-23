@@ -82,7 +82,7 @@ export class AuthController {
     response.cookie('refresh_token', refresh_token, {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
-      sameSite: 'none',
+      sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
       path: '/',
       maxAge: 1000 * 60 * 60 * 24 * 7,
     });
@@ -94,6 +94,7 @@ export class AuthController {
     return {
       access_token,
       user: {
+        role: userFound.role,
         email: userFound.email,
         firstname:
           userFound.teacher?.firstname ?? userFound.student?.firstName ?? '',
@@ -193,7 +194,7 @@ export class AuthController {
     res.cookie('refresh_token', newRefreshToken, {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
-      sameSite: 'none',
+      sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
       path: '/',
       maxAge: 1000 * 60 * 60 * 24 * 7,
     });
@@ -221,7 +222,7 @@ export class AuthController {
       res.clearCookie('refresh_token', {
         httpOnly: true,
         secure: process.env.NODE_ENV === 'production',
-        sameSite: 'none',
+        sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
         path: '/',
       });
     }

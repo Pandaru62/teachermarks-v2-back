@@ -122,3 +122,18 @@ export type StudentHasSchoolClass = Prisma.StudentHasSchoolClassModel
  * 
  */
 export type token = Prisma.tokenModel
+/**
+ * Model QuizFolder
+ * 
+ */
+export type QuizFolder = Prisma.QuizFolderModel
+/**
+ * Model Quiz
+ * 
+ */
+export type Quiz = Prisma.QuizModel
+/**
+ * Model QuizAttempt
+ * 
+ */
+export type QuizAttempt = Prisma.QuizAttemptModel

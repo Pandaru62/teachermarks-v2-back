@@ -71,7 +71,10 @@ export const ModelName = {
   testhasskill: 'testhasskill',
   TeacherHasSchoolClass: 'TeacherHasSchoolClass',
   StudentHasSchoolClass: 'StudentHasSchoolClass',
-  token: 'token'
+  token: 'token',
+  QuizFolder: 'QuizFolder',
+  Quiz: 'Quiz',
+  QuizAttempt: 'QuizAttempt'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -331,12 +334,62 @@ export const TokenScalarFieldEnum = {
 export type TokenScalarFieldEnum = (typeof TokenScalarFieldEnum)[keyof typeof TokenScalarFieldEnum]
 
 
+export const QuizFolderScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  teacherId: 'teacherId'
+} as const
+
+export type QuizFolderScalarFieldEnum = (typeof QuizFolderScalarFieldEnum)[keyof typeof QuizFolderScalarFieldEnum]
+
+
+export const QuizScalarFieldEnum = {
+  id: 'id',
+  teacherId: 'teacherId',
+  folderId: 'folderId',
+  title: 'title',
+  published: 'published',
+  showScore: 'showScore',
+  singleAttempt: 'singleAttempt',
+  allowReview: 'allowReview',
+  immediate: 'immediate',
+  questions: 'questions'
+} as const
+
+export type QuizScalarFieldEnum = (typeof QuizScalarFieldEnum)[keyof typeof QuizScalarFieldEnum]
+
+
+export const QuizAttemptScalarFieldEnum = {
+  id: 'id',
+  quizId: 'quizId',
+  studentId: 'studentId',
+  startedAt: 'startedAt',
+  finishedAt: 'finishedAt',
+  durationMs: 'durationMs',
+  activeSince: 'activeSince',
+  snapshot: 'snapshot',
+  answers: 'answers',
+  position: 'position',
+  score: 'score',
+  total: 'total'
+} as const
+
+export type QuizAttemptScalarFieldEnum = (typeof QuizAttemptScalarFieldEnum)[keyof typeof QuizAttemptScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const JsonNullValueInput = {
+  JsonNull: 'JsonNull'
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const NullsOrder = {
@@ -469,4 +522,35 @@ export const tokenOrderByRelevanceFieldEnum = {
 } as const
 
 export type tokenOrderByRelevanceFieldEnum = (typeof tokenOrderByRelevanceFieldEnum)[keyof typeof tokenOrderByRelevanceFieldEnum]
+
+
+export const QuizFolderOrderByRelevanceFieldEnum = {
+  name: 'name'
+} as const
+
+export type QuizFolderOrderByRelevanceFieldEnum = (typeof QuizFolderOrderByRelevanceFieldEnum)[keyof typeof QuizFolderOrderByRelevanceFieldEnum]
+
+
+export const JsonNullValueFilter = {
+  DbNull: 'DbNull',
+  JsonNull: 'JsonNull',
+  AnyNull: 'AnyNull'
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
+
+
+export const QueryMode = {
+  default: 'default',
+  insensitive: 'insensitive'
+} as const
+
+export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
+export const QuizOrderByRelevanceFieldEnum = {
+  title: 'title'
+} as const
+
+export type QuizOrderByRelevanceFieldEnum = (typeof QuizOrderByRelevanceFieldEnum)[keyof typeof QuizOrderByRelevanceFieldEnum]
 
