@@ -22,3 +22,37 @@ test('interdit la création groupée hors des classes du professeur', async () =
     where: { id: 8, isArchived: false, teachers: { some: { teacherId: 42 } } },
   });
 });
+
+test('suggestion individuelle réservée aux élèves sans compte de ses classes', async () => {
+  const findFirst = jest
+    .fn()
+    .mockResolvedValueOnce({ firstName: 'Léo', lastName: 'Li' });
+  const findUnique = jest
+    .fn()
+    .mockResolvedValueOnce({ id: 1 })
+    .mockResolvedValue(null);
+  const controller = new StudentAccountsController({
+    student: { findFirst },
+    user: { findUnique },
+  } as unknown as PrismaService);
+  const teacher = { user: { sub: 42 } } as IRequestWithUser;
+  expect(await controller.suggestion(teacher, 8)).toEqual({
+    login: 'leo.li2',
+    password: 'li.leo00',
+  });
+  expect(findFirst.mock.calls[0][0].where).toEqual({
+    id: 8,
+    userId: null,
+    schoolClasses: {
+      some: {
+        schoolClass: {
+          isArchived: false,
+          teachers: { some: { teacherId: 42 } },
+        },
+      },
+    },
+  });
+  await expect(controller.suggestion(teacher, 9)).rejects.toThrow(
+    ForbiddenException,
+  );
+});

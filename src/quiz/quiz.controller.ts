@@ -163,6 +163,40 @@ export class QuizController {
     });
   }
 
+  @Post('folders/:id/access')
+  async folderAccess(
+    @Req() r: IRequestWithUser,
+    @Param('id', ParseIntPipe) id: number,
+    @Body('classId') classId: number,
+  ) {
+    check(Number.isSafeInteger(classId));
+    const teacherId = r.user.sub;
+    return this.db.$transaction(async (tx) => {
+      const folder = await tx.quizFolder.findFirst({
+        where: { id, teacherId, isArchived: false },
+        select: {
+          quizzes: {
+            where: { teacherId, classes: { none: { id: classId } } },
+            select: { id: true },
+          },
+        },
+      });
+      const group = await tx.schoolclass.findFirst({
+        where: { id: classId, ...owned(teacherId) },
+        select: { id: true },
+      });
+      if (!folder || !group) throw new ForbiddenException();
+      if (folder.quizzes.length) {
+        await tx.schoolclass.update({
+          where: { id: classId },
+          data: { quizzes: { connect: folder.quizzes } },
+          select: { id: true },
+        });
+      }
+      return { added: folder.quizzes.length };
+    });
+  }
+
   @Post('folders')
   folder(@Req() r: IRequestWithUser, @Body('name') name: string) {
     return this.db.quizFolder.create({

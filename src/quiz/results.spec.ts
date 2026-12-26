@@ -49,3 +49,47 @@ test('student evaluations use the authenticated account and exclude classmates',
   expect(select.student).toBeUndefined();
   expect(select.test.select.studenttest).toBeUndefined();
 });
+
+test('folder access only connects missing quizzes from an owned active folder', async () => {
+  const update = jest.fn();
+  const folder = jest
+    .fn()
+    .mockResolvedValue({ quizzes: [{ id: 7 }, { id: 9 }] });
+  const group = jest.fn().mockResolvedValue({ id: 3 });
+  const tx = {
+    quizFolder: { findFirst: folder },
+    schoolclass: { findFirst: group, update },
+  };
+  const controller = new QuizController({
+    $transaction: (fn: (client: typeof tx) => unknown) => fn(tx),
+  } as unknown as PrismaService);
+  expect(await controller.folderAccess(teacher, 5, 3)).toEqual({ added: 2 });
+  expect(folder.mock.calls[0][0]).toEqual({
+    where: { id: 5, teacherId: 42, isArchived: false },
+    select: {
+      quizzes: {
+        where: { teacherId: 42, classes: { none: { id: 3 } } },
+        select: { id: true },
+      },
+    },
+  });
+  expect(group.mock.calls[0][0].where).toEqual({
+    id: 3,
+    isArchived: false,
+    teachers: { some: { teacherId: 42 } },
+  });
+  expect(update.mock.calls[0][0].data).toEqual({
+    quizzes: { connect: [{ id: 7 }, { id: 9 }] },
+  });
+  folder.mockResolvedValueOnce({ quizzes: [] });
+  expect(await controller.folderAccess(teacher, 5, 3)).toEqual({ added: 0 });
+  folder.mockResolvedValueOnce(null);
+  await expect(controller.folderAccess(teacher, 5, 3)).rejects.toThrow(
+    ForbiddenException,
+  );
+  group.mockResolvedValueOnce(null);
+  await expect(controller.folderAccess(teacher, 5, 3)).rejects.toThrow(
+    ForbiddenException,
+  );
+  expect(update).toHaveBeenCalledTimes(1);
+});

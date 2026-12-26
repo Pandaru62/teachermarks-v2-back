@@ -170,6 +170,31 @@ export class StudentAccountsController {
       { timeout: 30000 },
     );
   }
+  @Post(':id/suggestion')
+  async suggestion(
+    @Req() r: IRequestWithUser,
+    @Param('id', ParseIntPipe) id: number,
+  ) {
+    const student = await this.db.student.findFirst({
+      where: {
+        id,
+        userId: null,
+        schoolClasses: { some: { schoolClass: owned(r.user.sub) } },
+      },
+      select: names,
+    });
+    if (!student) throw new ForbiddenException();
+    const base = accountNames(student.firstName, student.lastName);
+    let login = base.login;
+    let suffix = 1;
+    while (
+      await this.db.user.findUnique({ where: { login }, select: { id: true } })
+    ) {
+      login = base.login + ++suffix;
+    }
+    return { login, password: base.password.padEnd(8, '0') };
+  }
+
   @Post(':id')
   async account(
     @Req() r: IRequestWithUser,
