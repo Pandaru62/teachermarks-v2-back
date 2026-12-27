@@ -7,7 +7,6 @@ import { UserModule } from 'src/user/user.module';
 import { APP_GUARD } from '@nestjs/core';
 import { RolesGuard } from './guards/roles.guard';
 import { AuthGuard } from './guards/auth.guard';
-import { NotificationsService } from 'src/notifications/notifications.service';
 
 @Module({
   imports: [
@@ -28,7 +27,6 @@ import { NotificationsService } from 'src/notifications/notifications.service';
       provide: APP_GUARD,
       useClass: RolesGuard,
     },
-    NotificationsService,
   ],
   exports: [AuthService],
 })

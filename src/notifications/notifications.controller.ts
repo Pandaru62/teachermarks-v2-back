@@ -7,65 +7,66 @@ import {
   Param,
   Delete,
   ParseIntPipe,
+  Req,
 } from '@nestjs/common';
 import { NotificationsService } from './notifications.service';
 import { CreateNotificationDto } from './dto/create-notification.dto';
 import { UpdateNotificationDto } from './dto/update-notification.dto';
-import { UserRoleEnum } from 'prisma/generated/enums';
-import { Roles } from 'src/decorators/roles.decorator';
-import { notifications } from 'prisma/generated/client';
+import { Roles } from '../decorators/roles.decorator';
+import type { IRequestWithUser } from '../auth/types';
 
 @Controller('notifications')
+@Roles('ADMIN')
 export class NotificationsController {
-  constructor(private readonly notificationsService: NotificationsService) {}
+  constructor(private readonly service: NotificationsService) {}
 
-  @Roles(UserRoleEnum.ADMIN)
-  @Post()
-  async create(@Body() body: CreateNotificationDto): Promise<notifications> {
-    return this.notificationsService.create(body);
+  @Get('mine')
+  @Roles('TEACHER', 'STUDENT')
+  inbox(@Req() r: IRequestWithUser) {
+    return this.service.inbox(r.user.sub);
   }
 
-  @Roles(UserRoleEnum.ADMIN)
+  @Patch(':id/read')
+  @Roles('TEACHER', 'STUDENT')
+  read(@Req() r: IRequestWithUser, @Param('id', ParseIntPipe) id: number) {
+    return this.service.read(r.user.sub, id);
+  }
+
+  @Post()
+  create(@Body() body: CreateNotificationDto) {
+    return this.service.create(body);
+  }
+
   @Post('publish')
-  async createAndPublish(
-    @Body() body: CreateNotificationDto,
-  ): Promise<notifications> {
-    // create notification
-    const newNotif = await this.notificationsService.create(body);
-    // publish to users
-    await this.notificationsService.publishNotificationToUsers(newNotif.id);
-    return newNotif;
+  createAndPublish(@Body() body: CreateNotificationDto) {
+    return this.service.create(body, true);
   }
 
-  @Roles(UserRoleEnum.ADMIN)
-  @Post()
-  async publish(@Param('id', ParseIntPipe) id: number) {
-    return this.notificationsService.publishNotificationToUsers(id);
+  @Post(':id/publish')
+  publish(@Param('id', ParseIntPipe) id: number) {
+    return this.service.publish(id);
   }
 
-  @Roles(UserRoleEnum.ADMIN)
   @Get()
-  async findAll(): Promise<notifications[]> {
-    return this.notificationsService.findAll();
+  findAll() {
+    return this.service.findAll();
   }
 
   @Get(':id')
-  async findOne(@Param('id', ParseIntPipe) id: number): Promise<notifications> {
-    return this.notificationsService.findOne(id);
+  findOne(@Param('id', ParseIntPipe) id: number) {
+    return this.service.findOne(id);
   }
 
-  @Roles(UserRoleEnum.ADMIN)
   @Patch(':id')
-  async update(
+  update(
     @Param('id', ParseIntPipe) id: number,
     @Body() body: UpdateNotificationDto,
-  ): Promise<notifications> {
-    return this.notificationsService.update(id, body);
+  ) {
+    return this.service.update(id, body);
   }
 
-  @Roles(UserRoleEnum.ADMIN)
   @Delete(':id')
-  async remove(@Param('id', ParseIntPipe) id: number): Promise<notifications> {
-    return this.notificationsService.remove(+id);
+  remove(@Param('id', ParseIntPipe) id: number) {
+    return this.service.remove(id);
   }
 }

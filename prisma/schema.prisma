@@ -85,7 +85,9 @@ model school {
 model notifications {
   id            Int            @id @default(autoincrement())
   title         String
-  message       String
+  message       String            @db.Text
+  publishedAt   DateTime?
+  audience      String            @default("TEACHER") @db.VarChar(16)
   createdAt     DateTime       @default(now())
   updatedAt     DateTime?      @updatedAt()
   users         userHasNotifications[]

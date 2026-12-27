@@ -20,7 +20,6 @@ import { IPayloadType, IRequestWithRefreshToken } from './types';
 import { TypeTokenEnum } from 'prisma/generated/browser';
 import { Public } from 'src/decorators/public.decorator';
 import { Request, Response } from 'express';
-import { NotificationsService } from 'src/notifications/notifications.service';
 
 @Public()
 @Controller('auth')
@@ -28,7 +27,6 @@ export class AuthController {
   constructor(
     private readonly authService: AuthService,
     private readonly userService: UserService,
-    private readonly notificationsService: NotificationsService,
   ) {}
 
   // sign in -- Connexion
@@ -87,10 +85,6 @@ export class AuthController {
       maxAge: 1000 * 60 * 60 * 24 * 7,
     });
 
-    // Retrive last unread notification
-    const lastNotif =
-      await this.notificationsService.findLastUnreadNotification(userFound.id);
-
     return {
       access_token,
       user: {
@@ -104,13 +98,6 @@ export class AuthController {
         id: userFound.id,
         is_first_visit: userFound.isFirstVisit,
         current_trimester: userFound.teacher?.school?.currentTrimester ?? null,
-        lastNotif: lastNotif
-          ? {
-              title: lastNotif.title,
-              message: lastNotif.message,
-              createdAt: lastNotif.createdAt,
-            }
-          : null,
       },
     };
   }

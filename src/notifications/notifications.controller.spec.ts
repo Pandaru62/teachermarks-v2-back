@@ -1,20 +1,26 @@
-import { Test, TestingModule } from '@nestjs/testing';
+import { Reflector } from '@nestjs/core';
 import { NotificationsController } from './notifications.controller';
-import { NotificationsService } from './notifications.service';
+import { ROLES_KEY } from '../decorators/roles.decorator';
 
-describe('NotificationsController', () => {
-  let controller: NotificationsController;
-
-  beforeEach(async () => {
-    const module: TestingModule = await Test.createTestingModule({
-      controllers: [NotificationsController],
-      providers: [NotificationsService],
-    }).compile();
-
-    controller = module.get<NotificationsController>(NotificationsController);
-  });
-
-  it('should be defined', () => {
-    expect(controller).toBeDefined();
-  });
+test('la gestion est réservée aux administrateurs et seuls les destinataires ont une boîte', () => {
+  const reflector = new Reflector();
+  for (const key of [
+    'create',
+    'createAndPublish',
+    'publish',
+    'findAll',
+    'findOne',
+    'update',
+    'remove',
+    'inbox',
+    'read',
+  ] as const) {
+    const roles = reflector.getAllAndOverride(ROLES_KEY, [
+      NotificationsController.prototype[key],
+      NotificationsController,
+    ]);
+    expect(roles).toEqual(
+      ['inbox', 'read'].includes(key) ? ['TEACHER', 'STUDENT'] : ['ADMIN'],
+    );
+  }
 });

@@ -21,12 +21,9 @@ export class RolesGuard implements CanActivate {
     );
 
     if (!requiredRoles?.length) {
-      // Les élèves accèdent uniquement aux routes explicitement ouvertes à leur rôle.
-      if (
-        context.switchToHttp().getRequest().user?.role === UserRoleEnum.STUDENT
-      )
-        return false;
-      return true;
+      // Les routes historiques sans rôle sont réservées aux professeurs.
+      const role = context.switchToHttp().getRequest().user?.role;
+      return !role || role === UserRoleEnum.TEACHER;
     }
 
     const { user } = context.switchToHttp().getRequest();

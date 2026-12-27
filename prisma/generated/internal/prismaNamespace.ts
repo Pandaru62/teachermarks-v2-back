@@ -2106,6 +2106,8 @@ export const NotificationsScalarFieldEnum = {
   id: 'id',
   title: 'title',
   message: 'message',
+  publishedAt: 'publishedAt',
+  audience: 'audience',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -2395,7 +2397,8 @@ export type schoolOrderByRelevanceFieldEnum = (typeof schoolOrderByRelevanceFiel
 
 export const notificationsOrderByRelevanceFieldEnum = {
   title: 'title',
-  message: 'message'
+  message: 'message',
+  audience: 'audience'
 } as const
 
 export type notificationsOrderByRelevanceFieldEnum = (typeof notificationsOrderByRelevanceFieldEnum)[keyof typeof notificationsOrderByRelevanceFieldEnum]

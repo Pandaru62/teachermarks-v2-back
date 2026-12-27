@@ -38,6 +38,8 @@ export type NotificationsMinAggregateOutputType = {
   id: number | null
   title: string | null
   message: string | null
+  publishedAt: Date | null
+  audience: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -46,6 +48,8 @@ export type NotificationsMaxAggregateOutputType = {
   id: number | null
   title: string | null
   message: string | null
+  publishedAt: Date | null
+  audience: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -54,6 +58,8 @@ export type NotificationsCountAggregateOutputType = {
   id: number
   title: number
   message: number
+  publishedAt: number
+  audience: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -72,6 +78,8 @@ export type NotificationsMinAggregateInputType = {
   id?: true
   title?: true
   message?: true
+  publishedAt?: true
+  audience?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -80,6 +88,8 @@ export type NotificationsMaxAggregateInputType = {
   id?: true
   title?: true
   message?: true
+  publishedAt?: true
+  audience?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -88,6 +98,8 @@ export type NotificationsCountAggregateInputType = {
   id?: true
   title?: true
   message?: true
+  publishedAt?: true
+  audience?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -183,6 +195,8 @@ export type NotificationsGroupByOutputType = {
   id: number
   title: string
   message: string
+  publishedAt: Date | null
+  audience: string
   createdAt: Date
   updatedAt: Date | null
   _count: NotificationsCountAggregateOutputType | null
@@ -214,6 +228,8 @@ export type notificationsWhereInput = {
   id?: Prisma.IntFilter<"notifications"> | number
   title?: Prisma.StringFilter<"notifications"> | string
   message?: Prisma.StringFilter<"notifications"> | string
+  publishedAt?: Prisma.DateTimeNullableFilter<"notifications"> | Date | string | null
+  audience?: Prisma.StringFilter<"notifications"> | string
   createdAt?: Prisma.DateTimeFilter<"notifications"> | Date | string
   updatedAt?: Prisma.DateTimeNullableFilter<"notifications"> | Date | string | null
   users?: Prisma.UserHasNotificationsListRelationFilter
@@ -223,6 +239,8 @@ export type notificationsOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   title?: Prisma.SortOrder
   message?: Prisma.SortOrder
+  publishedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  audience?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   users?: Prisma.userHasNotificationsOrderByRelationAggregateInput
@@ -236,6 +254,8 @@ export type notificationsWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.notificationsWhereInput | Prisma.notificationsWhereInput[]
   title?: Prisma.StringFilter<"notifications"> | string
   message?: Prisma.StringFilter<"notifications"> | string
+  publishedAt?: Prisma.DateTimeNullableFilter<"notifications"> | Date | string | null
+  audience?: Prisma.StringFilter<"notifications"> | string
   createdAt?: Prisma.DateTimeFilter<"notifications"> | Date | string
   updatedAt?: Prisma.DateTimeNullableFilter<"notifications"> | Date | string | null
   users?: Prisma.UserHasNotificationsListRelationFilter
@@ -245,6 +265,8 @@ export type notificationsOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   title?: Prisma.SortOrder
   message?: Prisma.SortOrder
+  publishedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  audience?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.notificationsCountOrderByAggregateInput
@@ -261,6 +283,8 @@ export type notificationsScalarWhereWithAggregatesInput = {
   id?: Prisma.IntWithAggregatesFilter<"notifications"> | number
   title?: Prisma.StringWithAggregatesFilter<"notifications"> | string
   message?: Prisma.StringWithAggregatesFilter<"notifications"> | string
+  publishedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"notifications"> | Date | string | null
+  audience?: Prisma.StringWithAggregatesFilter<"notifications"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"notifications"> | Date | string
   updatedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"notifications"> | Date | string | null
 }
@@ -268,6 +292,8 @@ export type notificationsScalarWhereWithAggregatesInput = {
 export type notificationsCreateInput = {
   title: string
   message: string
+  publishedAt?: Date | string | null
+  audience?: string
   createdAt?: Date | string
   updatedAt?: Date | string | null
   users?: Prisma.userHasNotificationsCreateNestedManyWithoutNotificationInput
@@ -277,6 +303,8 @@ export type notificationsUncheckedCreateInput = {
   id?: number
   title: string
   message: string
+  publishedAt?: Date | string | null
+  audience?: string
   createdAt?: Date | string
   updatedAt?: Date | string | null
   users?: Prisma.userHasNotificationsUncheckedCreateNestedManyWithoutNotificationInput
@@ -285,6 +313,8 @@ export type notificationsUncheckedCreateInput = {
 export type notificationsUpdateInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   message?: Prisma.StringFieldUpdateOperationsInput | string
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  audience?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   users?: Prisma.userHasNotificationsUpdateManyWithoutNotificationNestedInput
@@ -294,6 +324,8 @@ export type notificationsUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.StringFieldUpdateOperationsInput | string
   message?: Prisma.StringFieldUpdateOperationsInput | string
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  audience?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   users?: Prisma.userHasNotificationsUncheckedUpdateManyWithoutNotificationNestedInput
@@ -303,6 +335,8 @@ export type notificationsCreateManyInput = {
   id?: number
   title: string
   message: string
+  publishedAt?: Date | string | null
+  audience?: string
   createdAt?: Date | string
   updatedAt?: Date | string | null
 }
@@ -310,6 +344,8 @@ export type notificationsCreateManyInput = {
 export type notificationsUpdateManyMutationInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   message?: Prisma.StringFieldUpdateOperationsInput | string
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  audience?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -318,6 +354,8 @@ export type notificationsUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.StringFieldUpdateOperationsInput | string
   message?: Prisma.StringFieldUpdateOperationsInput | string
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  audience?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -332,6 +370,8 @@ export type notificationsCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   title?: Prisma.SortOrder
   message?: Prisma.SortOrder
+  publishedAt?: Prisma.SortOrder
+  audience?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -344,6 +384,8 @@ export type notificationsMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   title?: Prisma.SortOrder
   message?: Prisma.SortOrder
+  publishedAt?: Prisma.SortOrder
+  audience?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -352,6 +394,8 @@ export type notificationsMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   title?: Prisma.SortOrder
   message?: Prisma.SortOrder
+  publishedAt?: Prisma.SortOrder
+  audience?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -382,6 +426,8 @@ export type notificationsUpdateOneRequiredWithoutUsersNestedInput = {
 export type notificationsCreateWithoutUsersInput = {
   title: string
   message: string
+  publishedAt?: Date | string | null
+  audience?: string
   createdAt?: Date | string
   updatedAt?: Date | string | null
 }
@@ -390,6 +436,8 @@ export type notificationsUncheckedCreateWithoutUsersInput = {
   id?: number
   title: string
   message: string
+  publishedAt?: Date | string | null
+  audience?: string
   createdAt?: Date | string
   updatedAt?: Date | string | null
 }
@@ -413,6 +461,8 @@ export type notificationsUpdateToOneWithWhereWithoutUsersInput = {
 export type notificationsUpdateWithoutUsersInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   message?: Prisma.StringFieldUpdateOperationsInput | string
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  audience?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -421,6 +471,8 @@ export type notificationsUncheckedUpdateWithoutUsersInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.StringFieldUpdateOperationsInput | string
   message?: Prisma.StringFieldUpdateOperationsInput | string
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  audience?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
@@ -460,6 +512,8 @@ export type notificationsSelect<ExtArgs extends runtime.Types.Extensions.Interna
   id?: boolean
   title?: boolean
   message?: boolean
+  publishedAt?: boolean
+  audience?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   users?: boolean | Prisma.notifications$usersArgs<ExtArgs>
@@ -472,11 +526,13 @@ export type notificationsSelectScalar = {
   id?: boolean
   title?: boolean
   message?: boolean
+  publishedAt?: boolean
+  audience?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type notificationsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "message" | "createdAt" | "updatedAt", ExtArgs["result"]["notifications"]>
+export type notificationsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "message" | "publishedAt" | "audience" | "createdAt" | "updatedAt", ExtArgs["result"]["notifications"]>
 export type notificationsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   users?: boolean | Prisma.notifications$usersArgs<ExtArgs>
   _count?: boolean | Prisma.NotificationsCountOutputTypeDefaultArgs<ExtArgs>
@@ -491,6 +547,8 @@ export type $notificationsPayload<ExtArgs extends runtime.Types.Extensions.Inter
     id: number
     title: string
     message: string
+    publishedAt: Date | null
+    audience: string
     createdAt: Date
     updatedAt: Date | null
   }, ExtArgs["result"]["notifications"]>
@@ -866,6 +924,8 @@ export interface notificationsFieldRefs {
   readonly id: Prisma.FieldRef<"notifications", 'Int'>
   readonly title: Prisma.FieldRef<"notifications", 'String'>
   readonly message: Prisma.FieldRef<"notifications", 'String'>
+  readonly publishedAt: Prisma.FieldRef<"notifications", 'DateTime'>
+  readonly audience: Prisma.FieldRef<"notifications", 'String'>
   readonly createdAt: Prisma.FieldRef<"notifications", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"notifications", 'DateTime'>
 }
