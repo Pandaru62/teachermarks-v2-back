@@ -1,3 +1,4 @@
+import { activeClasses, studentTrimester } from '../user/current-trimester';
 import {
   BadRequestException,
   Body,
@@ -49,13 +50,11 @@ export class StudentAccountsController {
         firstName: true,
         lastName: true,
         user: { select: { login: true } },
-        schoolClasses: {
-          where: { schoolClass: { isArchived: false } },
-          select: { schoolClass: { select: { name: true } } },
-        },
+        schoolClasses: activeClasses,
       },
     });
     return {
+      currentTrimester: studentTrimester(profile),
       firstName: profile.firstName,
       lastName: profile.lastName,
       login: profile.user.login,

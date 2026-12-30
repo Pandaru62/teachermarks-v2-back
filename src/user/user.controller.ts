@@ -1,5 +1,7 @@
+import { Roles } from '../decorators/roles.decorator';
 import {
   Controller,
+  Get,
   Post,
   Body,
   Param,
@@ -25,6 +27,13 @@ export class UserController {
     return this.userService.create(createUserDto);
   }
 
+  @Roles('TEACHER', 'STUDENT')
+  @Get('current-trimester')
+  currentTrimester(@Req() req: IRequestWithUser) {
+    return this.userService.currentTrimester(req.user.sub);
+  }
+
+  @Roles('TEACHER')
   @Put('preferences/:id')
   async updatePreferences(
     @Body() updatePreferencesDto: UpdatePreferencesDto,

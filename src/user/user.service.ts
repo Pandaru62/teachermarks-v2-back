@@ -1,3 +1,8 @@
+import {
+  activeClasses,
+  studentTrimester,
+  StudentTerms,
+} from './current-trimester';
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreateUserDto } from './dto/create-user.dto';
 import { PrismaService } from 'prisma/prisma.service';
@@ -24,7 +29,7 @@ export interface UserForAuth
     lastname: string;
     school: { name: string; currentTrimester: TrimesterEnum } | null;
   } | null;
-  student: { firstName: string; lastName: string } | null;
+  student: (StudentTerms & { firstName: string; lastName: string }) | null;
 }
 
 @Injectable()
@@ -57,6 +62,7 @@ export class UserService {
           select: {
             firstName: true,
             lastName: true,
+            schoolClasses: activeClasses,
           },
         },
       },
@@ -102,6 +108,7 @@ export class UserService {
         select: {
           firstName: true,
           lastName: true,
+          schoolClasses: activeClasses,
           user: {
             select: {
               email: true,
@@ -118,7 +125,7 @@ export class UserService {
         lastname: student.lastName,
         school: null,
         is_first_visit: student.user.isFirstVisit,
-        current_trimester: null,
+        current_trimester: studentTrimester(student),
       };
     }
 
@@ -163,12 +170,29 @@ export class UserService {
     };
   }
 
+  async currentTrimester(userId: number) {
+    const account = await this.prismaService.user.findUniqueOrThrow({
+      where: { id: userId },
+      select: {
+        role: true,
+        teacher: { select: { school: { select: { currentTrimester: true } } } },
+        student: { select: { schoolClasses: activeClasses } },
+      },
+    });
+    return {
+      currentTrimester:
+        account.role === 'STUDENT'
+          ? studentTrimester(account.student)
+          : (account.teacher?.school?.currentTrimester ?? null),
+    };
+  }
+
   async updatePreferences(
     body: UpdatePreferencesDto,
     userId: number,
   ): Promise<TrimesterEnum> {
     const teacher = await this.prismaService.teacher.findUnique({
-      where: { userId },
+      where: { userId, user: { role: 'TEACHER' } },
       select: { schoolId: true },
     });
 

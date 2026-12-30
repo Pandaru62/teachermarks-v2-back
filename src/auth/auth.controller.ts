@@ -1,3 +1,4 @@
+import { studentTrimester } from '../user/current-trimester';
 import {
   Body,
   ConflictException,
@@ -97,7 +98,9 @@ export class AuthController {
         school: userFound.teacher?.school?.name ?? null,
         id: userFound.id,
         is_first_visit: userFound.isFirstVisit,
-        current_trimester: userFound.teacher?.school?.currentTrimester ?? null,
+        current_trimester: userFound.role === 'STUDENT'
+          ? studentTrimester(userFound.student)
+          : userFound.teacher?.school?.currentTrimester ?? null,
       },
     };
   }
