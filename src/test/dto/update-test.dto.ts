@@ -1,6 +1,8 @@
 import { TrimesterEnum } from 'prisma/generated/browser';
 import {
   IsArray,
+  IsBoolean,
+  ValidateIf,
   IsEnum,
   IsInt,
   IsNotEmpty,
@@ -38,6 +40,10 @@ export class UpdateTestDto {
   @IsNotEmpty()
   @IsNumber()
   coefficient: Decimal;
+
+  @ValidateIf((_, value) => value !== undefined)
+  @IsBoolean()
+  isBonus?: boolean;
 
   @IsArray()
   @ValidateNested({ each: true })

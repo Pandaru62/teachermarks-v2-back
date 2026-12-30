@@ -279,6 +279,7 @@ export const TestScalarFieldEnum = {
   date: 'date',
   trimester: 'trimester',
   scale: 'scale',
+  isBonus: 'isBonus',
   coefficient: 'coefficient',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',

@@ -130,6 +130,7 @@ export class StudentTestService {
           select: {
             id: true,
             coefficient: true,
+            isBonus: true,
             date: true,
             description: true,
             name: true,

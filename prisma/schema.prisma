@@ -235,6 +235,7 @@ model test {
   date          DateTime
   trimester     TrimesterEnum
   scale         Int
+  isBonus       Boolean         @default(false)
   coefficient Decimal           @db.Decimal(5, 2)
   createdAt     DateTime       @default(now())
   updatedAt     DateTime?      @updatedAt()

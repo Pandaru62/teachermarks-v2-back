@@ -50,6 +50,7 @@ export type TestMinAggregateOutputType = {
   date: Date | null
   trimester: $Enums.TrimesterEnum | null
   scale: number | null
+  isBonus: boolean | null
   coefficient: runtime.Decimal | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -64,6 +65,7 @@ export type TestMaxAggregateOutputType = {
   date: Date | null
   trimester: $Enums.TrimesterEnum | null
   scale: number | null
+  isBonus: boolean | null
   coefficient: runtime.Decimal | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -78,6 +80,7 @@ export type TestCountAggregateOutputType = {
   date: number
   trimester: number
   scale: number
+  isBonus: number
   coefficient: number
   createdAt: number
   updatedAt: number
@@ -110,6 +113,7 @@ export type TestMinAggregateInputType = {
   date?: true
   trimester?: true
   scale?: true
+  isBonus?: true
   coefficient?: true
   createdAt?: true
   updatedAt?: true
@@ -124,6 +128,7 @@ export type TestMaxAggregateInputType = {
   date?: true
   trimester?: true
   scale?: true
+  isBonus?: true
   coefficient?: true
   createdAt?: true
   updatedAt?: true
@@ -138,6 +143,7 @@ export type TestCountAggregateInputType = {
   date?: true
   trimester?: true
   scale?: true
+  isBonus?: true
   coefficient?: true
   createdAt?: true
   updatedAt?: true
@@ -239,6 +245,7 @@ export type TestGroupByOutputType = {
   date: Date
   trimester: $Enums.TrimesterEnum
   scale: number
+  isBonus: boolean
   coefficient: runtime.Decimal
   createdAt: Date
   updatedAt: Date | null
@@ -276,6 +283,7 @@ export type testWhereInput = {
   date?: Prisma.DateTimeFilter<"test"> | Date | string
   trimester?: Prisma.EnumTrimesterEnumFilter<"test"> | $Enums.TrimesterEnum
   scale?: Prisma.IntFilter<"test"> | number
+  isBonus?: Prisma.BoolFilter<"test"> | boolean
   coefficient?: Prisma.DecimalFilter<"test"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFilter<"test"> | Date | string
   updatedAt?: Prisma.DateTimeNullableFilter<"test"> | Date | string | null
@@ -294,6 +302,7 @@ export type testOrderByWithRelationInput = {
   date?: Prisma.SortOrder
   trimester?: Prisma.SortOrder
   scale?: Prisma.SortOrder
+  isBonus?: Prisma.SortOrder
   coefficient?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -316,6 +325,7 @@ export type testWhereUniqueInput = Prisma.AtLeast<{
   date?: Prisma.DateTimeFilter<"test"> | Date | string
   trimester?: Prisma.EnumTrimesterEnumFilter<"test"> | $Enums.TrimesterEnum
   scale?: Prisma.IntFilter<"test"> | number
+  isBonus?: Prisma.BoolFilter<"test"> | boolean
   coefficient?: Prisma.DecimalFilter<"test"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFilter<"test"> | Date | string
   updatedAt?: Prisma.DateTimeNullableFilter<"test"> | Date | string | null
@@ -334,6 +344,7 @@ export type testOrderByWithAggregationInput = {
   date?: Prisma.SortOrder
   trimester?: Prisma.SortOrder
   scale?: Prisma.SortOrder
+  isBonus?: Prisma.SortOrder
   coefficient?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -356,6 +367,7 @@ export type testScalarWhereWithAggregatesInput = {
   date?: Prisma.DateTimeWithAggregatesFilter<"test"> | Date | string
   trimester?: Prisma.EnumTrimesterEnumWithAggregatesFilter<"test"> | $Enums.TrimesterEnum
   scale?: Prisma.IntWithAggregatesFilter<"test"> | number
+  isBonus?: Prisma.BoolWithAggregatesFilter<"test"> | boolean
   coefficient?: Prisma.DecimalWithAggregatesFilter<"test"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"test"> | Date | string
   updatedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"test"> | Date | string | null
@@ -368,6 +380,7 @@ export type testCreateInput = {
   date: Date | string
   trimester: $Enums.TrimesterEnum
   scale: number
+  isBonus?: boolean
   coefficient: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string | null
@@ -385,6 +398,7 @@ export type testUncheckedCreateInput = {
   date: Date | string
   trimester: $Enums.TrimesterEnum
   scale: number
+  isBonus?: boolean
   coefficient: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string | null
@@ -399,6 +413,7 @@ export type testUpdateInput = {
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   trimester?: Prisma.EnumTrimesterEnumFieldUpdateOperationsInput | $Enums.TrimesterEnum
   scale?: Prisma.IntFieldUpdateOperationsInput | number
+  isBonus?: Prisma.BoolFieldUpdateOperationsInput | boolean
   coefficient?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -416,6 +431,7 @@ export type testUncheckedUpdateInput = {
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   trimester?: Prisma.EnumTrimesterEnumFieldUpdateOperationsInput | $Enums.TrimesterEnum
   scale?: Prisma.IntFieldUpdateOperationsInput | number
+  isBonus?: Prisma.BoolFieldUpdateOperationsInput | boolean
   coefficient?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -432,6 +448,7 @@ export type testCreateManyInput = {
   date: Date | string
   trimester: $Enums.TrimesterEnum
   scale: number
+  isBonus?: boolean
   coefficient: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string | null
@@ -444,6 +461,7 @@ export type testUpdateManyMutationInput = {
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   trimester?: Prisma.EnumTrimesterEnumFieldUpdateOperationsInput | $Enums.TrimesterEnum
   scale?: Prisma.IntFieldUpdateOperationsInput | number
+  isBonus?: Prisma.BoolFieldUpdateOperationsInput | boolean
   coefficient?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -457,6 +475,7 @@ export type testUncheckedUpdateManyInput = {
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   trimester?: Prisma.EnumTrimesterEnumFieldUpdateOperationsInput | $Enums.TrimesterEnum
   scale?: Prisma.IntFieldUpdateOperationsInput | number
+  isBonus?: Prisma.BoolFieldUpdateOperationsInput | boolean
   coefficient?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -492,6 +511,7 @@ export type testCountOrderByAggregateInput = {
   date?: Prisma.SortOrder
   trimester?: Prisma.SortOrder
   scale?: Prisma.SortOrder
+  isBonus?: Prisma.SortOrder
   coefficient?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -514,6 +534,7 @@ export type testMaxOrderByAggregateInput = {
   date?: Prisma.SortOrder
   trimester?: Prisma.SortOrder
   scale?: Prisma.SortOrder
+  isBonus?: Prisma.SortOrder
   coefficient?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -528,6 +549,7 @@ export type testMinOrderByAggregateInput = {
   date?: Prisma.SortOrder
   trimester?: Prisma.SortOrder
   scale?: Prisma.SortOrder
+  isBonus?: Prisma.SortOrder
   coefficient?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -660,6 +682,7 @@ export type testCreateWithoutSchoolclassInput = {
   date: Date | string
   trimester: $Enums.TrimesterEnum
   scale: number
+  isBonus?: boolean
   coefficient: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string | null
@@ -675,6 +698,7 @@ export type testUncheckedCreateWithoutSchoolclassInput = {
   date: Date | string
   trimester: $Enums.TrimesterEnum
   scale: number
+  isBonus?: boolean
   coefficient: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string | null
@@ -720,6 +744,7 @@ export type testScalarWhereInput = {
   date?: Prisma.DateTimeFilter<"test"> | Date | string
   trimester?: Prisma.EnumTrimesterEnumFilter<"test"> | $Enums.TrimesterEnum
   scale?: Prisma.IntFilter<"test"> | number
+  isBonus?: Prisma.BoolFilter<"test"> | boolean
   coefficient?: Prisma.DecimalFilter<"test"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFilter<"test"> | Date | string
   updatedAt?: Prisma.DateTimeNullableFilter<"test"> | Date | string | null
@@ -732,6 +757,7 @@ export type testCreateWithoutStudenttestInput = {
   date: Date | string
   trimester: $Enums.TrimesterEnum
   scale: number
+  isBonus?: boolean
   coefficient: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string | null
@@ -748,6 +774,7 @@ export type testUncheckedCreateWithoutStudenttestInput = {
   date: Date | string
   trimester: $Enums.TrimesterEnum
   scale: number
+  isBonus?: boolean
   coefficient: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string | null
@@ -777,6 +804,7 @@ export type testUpdateWithoutStudenttestInput = {
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   trimester?: Prisma.EnumTrimesterEnumFieldUpdateOperationsInput | $Enums.TrimesterEnum
   scale?: Prisma.IntFieldUpdateOperationsInput | number
+  isBonus?: Prisma.BoolFieldUpdateOperationsInput | boolean
   coefficient?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -793,6 +821,7 @@ export type testUncheckedUpdateWithoutStudenttestInput = {
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   trimester?: Prisma.EnumTrimesterEnumFieldUpdateOperationsInput | $Enums.TrimesterEnum
   scale?: Prisma.IntFieldUpdateOperationsInput | number
+  isBonus?: Prisma.BoolFieldUpdateOperationsInput | boolean
   coefficient?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -806,6 +835,7 @@ export type testCreateWithoutTestTagInput = {
   date: Date | string
   trimester: $Enums.TrimesterEnum
   scale: number
+  isBonus?: boolean
   coefficient: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string | null
@@ -822,6 +852,7 @@ export type testUncheckedCreateWithoutTestTagInput = {
   date: Date | string
   trimester: $Enums.TrimesterEnum
   scale: number
+  isBonus?: boolean
   coefficient: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string | null
@@ -861,6 +892,7 @@ export type testCreateWithoutSkillsInput = {
   date: Date | string
   trimester: $Enums.TrimesterEnum
   scale: number
+  isBonus?: boolean
   coefficient: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string | null
@@ -877,6 +909,7 @@ export type testUncheckedCreateWithoutSkillsInput = {
   date: Date | string
   trimester: $Enums.TrimesterEnum
   scale: number
+  isBonus?: boolean
   coefficient: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string | null
@@ -906,6 +939,7 @@ export type testUpdateWithoutSkillsInput = {
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   trimester?: Prisma.EnumTrimesterEnumFieldUpdateOperationsInput | $Enums.TrimesterEnum
   scale?: Prisma.IntFieldUpdateOperationsInput | number
+  isBonus?: Prisma.BoolFieldUpdateOperationsInput | boolean
   coefficient?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -922,6 +956,7 @@ export type testUncheckedUpdateWithoutSkillsInput = {
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   trimester?: Prisma.EnumTrimesterEnumFieldUpdateOperationsInput | $Enums.TrimesterEnum
   scale?: Prisma.IntFieldUpdateOperationsInput | number
+  isBonus?: Prisma.BoolFieldUpdateOperationsInput | boolean
   coefficient?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -936,6 +971,7 @@ export type testCreateManySchoolclassInput = {
   date: Date | string
   trimester: $Enums.TrimesterEnum
   scale: number
+  isBonus?: boolean
   coefficient: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string | null
@@ -948,6 +984,7 @@ export type testUpdateWithoutSchoolclassInput = {
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   trimester?: Prisma.EnumTrimesterEnumFieldUpdateOperationsInput | $Enums.TrimesterEnum
   scale?: Prisma.IntFieldUpdateOperationsInput | number
+  isBonus?: Prisma.BoolFieldUpdateOperationsInput | boolean
   coefficient?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -963,6 +1000,7 @@ export type testUncheckedUpdateWithoutSchoolclassInput = {
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   trimester?: Prisma.EnumTrimesterEnumFieldUpdateOperationsInput | $Enums.TrimesterEnum
   scale?: Prisma.IntFieldUpdateOperationsInput | number
+  isBonus?: Prisma.BoolFieldUpdateOperationsInput | boolean
   coefficient?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -978,6 +1016,7 @@ export type testUncheckedUpdateManyWithoutSchoolclassInput = {
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   trimester?: Prisma.EnumTrimesterEnumFieldUpdateOperationsInput | $Enums.TrimesterEnum
   scale?: Prisma.IntFieldUpdateOperationsInput | number
+  isBonus?: Prisma.BoolFieldUpdateOperationsInput | boolean
   coefficient?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -992,6 +1031,7 @@ export type testCreateManyTestTagInput = {
   date: Date | string
   trimester: $Enums.TrimesterEnum
   scale: number
+  isBonus?: boolean
   coefficient: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string | null
@@ -1003,6 +1043,7 @@ export type testUpdateWithoutTestTagInput = {
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   trimester?: Prisma.EnumTrimesterEnumFieldUpdateOperationsInput | $Enums.TrimesterEnum
   scale?: Prisma.IntFieldUpdateOperationsInput | number
+  isBonus?: Prisma.BoolFieldUpdateOperationsInput | boolean
   coefficient?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1019,6 +1060,7 @@ export type testUncheckedUpdateWithoutTestTagInput = {
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   trimester?: Prisma.EnumTrimesterEnumFieldUpdateOperationsInput | $Enums.TrimesterEnum
   scale?: Prisma.IntFieldUpdateOperationsInput | number
+  isBonus?: Prisma.BoolFieldUpdateOperationsInput | boolean
   coefficient?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1034,6 +1076,7 @@ export type testUncheckedUpdateManyWithoutTestTagInput = {
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   trimester?: Prisma.EnumTrimesterEnumFieldUpdateOperationsInput | $Enums.TrimesterEnum
   scale?: Prisma.IntFieldUpdateOperationsInput | number
+  isBonus?: Prisma.BoolFieldUpdateOperationsInput | boolean
   coefficient?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1087,6 +1130,7 @@ export type testSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   date?: boolean
   trimester?: boolean
   scale?: boolean
+  isBonus?: boolean
   coefficient?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1108,13 +1152,14 @@ export type testSelectScalar = {
   date?: boolean
   trimester?: boolean
   scale?: boolean
+  isBonus?: boolean
   coefficient?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   testTagId?: boolean
 }
 
-export type testOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "schoolClassId" | "date" | "trimester" | "scale" | "coefficient" | "createdAt" | "updatedAt" | "testTagId", ExtArgs["result"]["test"]>
+export type testOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "schoolClassId" | "date" | "trimester" | "scale" | "isBonus" | "coefficient" | "createdAt" | "updatedAt" | "testTagId", ExtArgs["result"]["test"]>
 export type testInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   studenttest?: boolean | Prisma.test$studenttestArgs<ExtArgs>
   schoolclass?: boolean | Prisma.schoolclassDefaultArgs<ExtArgs>
@@ -1139,6 +1184,7 @@ export type $testPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     date: Date
     trimester: $Enums.TrimesterEnum
     scale: number
+    isBonus: boolean
     coefficient: runtime.Decimal
     createdAt: Date
     updatedAt: Date | null
@@ -1523,6 +1569,7 @@ export interface testFieldRefs {
   readonly date: Prisma.FieldRef<"test", 'DateTime'>
   readonly trimester: Prisma.FieldRef<"test", 'TrimesterEnum'>
   readonly scale: Prisma.FieldRef<"test", 'Int'>
+  readonly isBonus: Prisma.FieldRef<"test", 'Boolean'>
   readonly coefficient: Prisma.FieldRef<"test", 'Decimal'>
   readonly createdAt: Prisma.FieldRef<"test", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"test", 'DateTime'>

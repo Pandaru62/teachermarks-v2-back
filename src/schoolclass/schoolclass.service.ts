@@ -1,3 +1,4 @@
+import { averageOnTwenty } from './bonus-average';
 import { Injectable } from '@nestjs/common';
 import { CreateSchoolclassDto } from './dto/create-schoolclass.dto';
 import { UpdateSchoolclassDto } from './dto/update-schoolclass.dto';
@@ -138,6 +139,7 @@ export class SchoolclassService {
             test: {
               select: {
                 coefficient: true,
+                isBonus: true,
                 scale: true,
                 trimester: true,
               },
@@ -149,26 +151,10 @@ export class SchoolclassService {
     });
 
     const pupilsWithAverage = pupils.map((pupil) => {
-      const getTrimesterAverage = (trimester: TrimesterEnum) => {
-        const validTests = pupil.studenttest.filter(
-          (st) =>
-            st.test.trimester === trimester && !st.isAbsent && !st.isUnmarked,
+      const getTrimesterAverage = (trimester: TrimesterEnum) =>
+        averageOnTwenty(
+          pupil.studenttest.filter((st) => st.test.trimester === trimester),
         );
-
-        const totalScale = validTests.reduce(
-          (acc, st) => acc + Number(st.test.coefficient) * st.test.scale,
-          0,
-        );
-
-        if (totalScale <= 0) return null;
-
-        const weightedMarks = validTests.reduce(
-          (acc, st) => acc + Number(st.mark) * Number(st.test.coefficient),
-          0,
-        );
-
-        return (weightedMarks / totalScale) * 20;
-      };
 
       const trimesterAverages = {
         TR1: getTrimesterAverage(TrimesterEnum.TR1),

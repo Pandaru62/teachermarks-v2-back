@@ -11,6 +11,7 @@ export type TestWithClassAndSkills = {
   name: string;
   description: string;
   coefficient: Decimal;
+  isBonus: boolean;
   date: Date;
   scale: number;
   schoolClassId: number;
@@ -162,6 +163,7 @@ export class TestService {
       name: test.name,
       description: test.description,
       coefficient: test.coefficient,
+      isBonus: test.isBonus,
       date: test.date,
       scale: test.scale,
       schoolClassId: test.schoolClassId,
@@ -191,6 +193,7 @@ export class TestService {
               name: data.name,
               description: data.description,
               coefficient: data.coefficient,
+              isBonus: data.isBonus,
               date: new Date(data.date),
               scale: data.scale,
               trimester: data.trimester,
@@ -232,6 +235,7 @@ export class TestService {
         name: data.name,
         description: data.description,
         coefficient: data.coefficient,
+        isBonus: data.isBonus,
         date: new Date(data.date),
         scale: data.scale,
         trimester: data.trimester,
@@ -317,6 +321,7 @@ export class TestService {
           name: originalTest.name,
           description: originalTest.description,
           coefficient: originalTest.coefficient,
+          isBonus: originalTest.isBonus,
           date: originalTest.date,
           scale: originalTest.scale,
           trimester: originalTest.trimester,
